@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SloaneX</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="under-construction" class="under-construction hidden" role="dialog" aria-modal="true">
+      <div class="under-construction__bubble">
+        <p>Under Construction</p>
+      </div>
+    </div>
+
+    <div id="terms-modal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal__content">
+        <h2>Terms of Agreement</h2>
+        <div id="terms-scroll" class="modal__scroll" tabindex="0">
+          <p>
+            By accessing this website and purchasing or engaging with any services, you acknowledge and agree
+            that all content is provided “as is” and without warranties of any kind. You assume full
+            responsibility for your use of this website and any services purchased. To the fullest extent
+            permitted by law, the site owner disclaims all liability for any direct, indirect, incidental,
+            consequential, or special damages arising out of or in any way connected with your use of the
+            website or services, even if advised of the possibility of such damages.
+          </p>
+          <p>
+            You agree that you are responsible for maintaining the confidentiality of any account
+            information and for all activities that occur under your account. You agree not to use the
+            website for any unlawful or prohibited activities and to comply with all applicable laws.
+          </p>
+          <p>
+            Refunds, cancellations, and subscription terms are subject to the policies communicated at the
+            time of purchase. You acknowledge that digital content may not be refundable once delivered.
+          </p>
+          <p>
+            By scrolling to the end of this agreement, you confirm that you have read, understood, and
+            accepted these terms.
+          </p>
+        </div>
+        <div class="modal__actions">
+          <button id="agree-btn" class="button button--purple" disabled>Agree</button>
+          <button id="adult-btn" class="button button--purple" disabled>I Am Over 18 Years Old</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="nav">
+      <div class="nav__brand">SloaneX</div>
+      <nav class="nav__links">
+        <button class="nav__link" data-section="home">Home</button>
+        <button class="nav__link" data-section="exclusive">Exclusive Content</button>
+        <button class="nav__link" data-section="admin">Admin</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="section section--active">
+        <div class="banner">
+          <img id="banner-image" alt="Banner" />
+          <div class="banner__placeholder">Banner Image</div>
+        </div>
+        <div class="home__content">
+          <div class="home__text">
+            <h1>SloaneX</h1>
+            <p class="home__subtitle">Sign Up For Exclusive Content</p>
+            <button id="signup-btn" class="button button--purple">5 CAD billed monthly</button>
+          </div>
+          <div class="profile">
+            <div class="profile__circle">
+              <img id="profile-image" alt="Profile" />
+              <span class="profile__placeholder">Profile Picture</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="exclusive" class="section">
+        <div class="exclusive">
+          <aside class="sidebar">
+            <button class="button button--purple sidebar__button" data-exclusive="content">Exclusive Content</button>
+            <button class="button button--purple sidebar__button" data-exclusive="account">Account</button>
+            <button class="button button--purple sidebar__button" data-exclusive="subscription">Subscription</button>
+            <button class="button button--purple sidebar__button" data-exclusive="support">Support</button>
+            <div class="sidebar__spacer"></div>
+            <button id="exclusive-back" class="button button--purple sidebar__button hidden">Back</button>
+          </aside>
+          <div class="exclusive__main">
+            <div id="exclusive-content" class="exclusive__columns">
+              <div class="column">
+                <h2>Images</h2>
+                <div id="images-grid" class="media-grid"></div>
+              </div>
+              <div class="column">
+                <h2>Videos</h2>
+                <div id="videos-grid" class="media-grid"></div>
+              </div>
+            </div>
+            <div id="exclusive-under-construction" class="exclusive__placeholder hidden">
+              <h2>Under Construction</h2>
+            </div>
+            <div id="exclusive-support" class="exclusive__support hidden">
+              <h2>Support</h2>
+              <form id="support-form" class="support-form">
+                <label>
+                  Name
+                  <input type="text" id="support-name" name="support-name" required />
+                </label>
+                <label>
+                  Email
+                  <input type="email" id="support-email" name="support-email" required />
+                </label>
+                <label>
+                  Description
+                  <textarea id="support-description" name="support-description" rows="6" maxlength="1200" required></textarea>
+                  <span class="support-form__note">Max 200 words.</span>
+                </label>
+                <button id="support-submit" class="button button--purple" type="submit" disabled>Submit</button>
+              </form>
+              <p id="support-status" class="support-form__status"></p>
+            </div>
+          </div>
+        </div>
+        <div id="media-viewer" class="media-viewer hidden">
+          <div class="media-viewer__content">
+            <button id="collapse-viewer" class="button button--purple">Click To Collapse</button>
+            <div id="media-viewer-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin" class="section">
+        <div id="admin-lock" class="admin-lock">
+          <div class="admin-lock__modal">
+            <h2>Enter Admin Code</h2>
+            <input id="admin-code" type="password" inputmode="numeric" />
+            <button id="admin-submit" class="button button--purple">Submit</button>
+            <p id="admin-error" class="admin-lock__error"></p>
+          </div>
+        </div>
+        <div id="admin-content" class="admin hidden">
+          <div class="admin__uploads">
+            <div class="upload-card" data-upload="profile">
+              <h3>Profile Picture</h3>
+              <input type="file" accept="image/*" />
+              <div class="upload-card__progress">
+                <div class="progress-bar"><span></span></div>
+                <span class="progress-text">0%</span>
+                <span class="progress-timer">0s</span>
+              </div>
+            </div>
+            <div class="upload-card" data-upload="banner">
+              <h3>Banner Picture</h3>
+              <input type="file" accept="image/*" />
+              <div class="upload-card__progress">
+                <div class="progress-bar"><span></span></div>
+                <span class="progress-text">0%</span>
+                <span class="progress-timer">0s</span>
+              </div>
+            </div>
+            <div class="upload-card" data-upload="images">
+              <h3>Upload Pictures</h3>
+              <input type="file" accept="image/*" multiple />
+              <div class="upload-card__progress">
+                <div class="progress-bar"><span></span></div>
+                <span class="progress-text">0%</span>
+                <span class="progress-timer">0s</span>
+              </div>
+            </div>
+            <div class="upload-card" data-upload="videos">
+              <h3>Upload Video</h3>
+              <input type="file" accept="video/*" multiple />
+              <div class="upload-card__progress">
+                <div class="progress-bar"><span></span></div>
+                <span class="progress-text">0%</span>
+                <span class="progress-timer">0s</span>
+              </div>
+            </div>
+          </div>
+          <div id="admin-library" class="admin__library"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
